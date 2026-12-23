@@ -25,7 +25,7 @@ RUN cargo build --release -p audit-server
 
 
 # ---- stage 2: ui ----
-FROM node:20-slim AS ui-builder
+FROM node:24.24.0-slim AS ui-builder
 WORKDIR /ui
 COPY package.json package-lock.json* ./
 RUN --mount=type=cache,target=/root/.npm npm ci
